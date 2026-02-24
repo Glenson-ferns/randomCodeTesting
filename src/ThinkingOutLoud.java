@@ -145,14 +145,14 @@ public class Main {
         return reversed.reverse().toString();
     }
 
-    // Nicely-phrased simulation that prints what I'd do on real hardware.
+    // decent simulation that prints what I'd do on real hardware.
     // Reads bits right-to-left (that's what the assignment asked for).
     private static void simulateDanceForToken(String binaryString, int decimalValue) {
         System.out.println("  [simulate] reading bits right-to-left of '" + binaryString + "'");
-        // Student note: I'm assuming right-to-left mapping to steps — sticking with that.
+        // note: lets  right-to-left mapping to steps — sticking with that.
         for (int bitIndex = binaryString.length() - 1; bitIndex >= 0; bitIndex--) {
             char bit = binaryString.charAt(bitIndex);
-            int stepNumber = binaryString.length() - bitIndex;
+            int stepNumber = binaryString.length() - bitIndex; // 
             if (bit == '1') {
                 System.out.println("    [" + stepNumber + "] -> FORWARD  (speed guess based on " + decimalValue + ")");
                 System.out.println("      [thought] I'd check the distance sensor here before moving forward...");

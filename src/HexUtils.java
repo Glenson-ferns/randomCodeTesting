@@ -1,4 +1,4 @@
-// Utility helpers for hex parsing and binary conversion used by the demo.
+/ Utility helpers for hex parsing and binary conversion used by the demo.
 public class HexUtils {
 
     // Quick heuristic: does this look like 1-2 char hex (0-9, A-F)?
@@ -40,20 +40,14 @@ public class HexUtils {
     }
 
     // Convert decimal to binary string without using built-in helpers.
-    // Handles zero and negative inputs. Uses a long accumulator to avoid overflow
-    // when negating Integer.MIN_VALUE.
     public static String toBinaryStringNoLib(int number) {
         if (number == 0) return "0";
-        boolean negative = number < 0;
-        long value = number;
-        if (negative) value = -value; // safe because value is long
-
         StringBuilder reversed = new StringBuilder();
+        int value = number;
         while (value > 0) {
             reversed.append((char)('0' + (value % 2)));
             value = value / 2;
         }
-        String result = reversed.reverse().toString();
-        return negative ? ("-" + result) : result;
+        return reversed.reverse().toString();
     }
 }

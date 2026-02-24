@@ -1,4 +1,4 @@
-﻿import swiftbot.*;
+import swiftbot.*;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
